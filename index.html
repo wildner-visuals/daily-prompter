@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Daily Prompter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0e0e10">
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#0e0e10;color:#f4f1ea;font:17px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header,footer{display:flex;gap:8px;align-items:center;padding:10px 0;flex-wrap:wrap}
+header b{margin-right:auto}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:#26262b;color:inherit}
+#auf{background:#d93a2f;flex:1;font-weight:700}
+textarea{flex:1;width:100%;background:none;color:inherit;border:0;outline:0;resize:none;font-family:inherit;line-height:1.5;padding:8px 0 40vh}
+label{display:flex;gap:6px;align-items:center;font-size:14px;flex:1;min-width:140px}
+input{width:100%}
+audio{width:100%}
+dialog{background:#1b1b1f;color:inherit;border:0;border-radius:16px;max-width:90vw}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>Daily Prompter</b><button id="neu">Neuigkeiten</button><button id="hilfe">Hilfe</button></header>
+<textarea id="text" placeholder="Skript hier einfügen …"></textarea>
+<audio id="hoeren" controls hidden></audio>
+<footer>
+<label>Tempo<input id="tempo" type="range" min="0" max="120" value="35"></label>
+<label>Größe<input id="groesse" type="range" min="20" max="52" value="30"></label>
+<button id="auf">● Aufnehmen</button>
+<button id="teilen" hidden>Senden</button>
+</footer>
+<dialog id="d"><div id="di"></div><form method="dialog"><button>OK</button></form></dialog>
+<script src="zoomsperre.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+for(const id of ['text','tempo','groesse']){
+  const el=$(id); el.value=localStorage.getItem(id)??el.value;
+  el.addEventListener('input',()=>{localStorage.setItem(id,el.value);groesse()});
+}
+// important: die Zoomsperre setzt Eingabefelder sonst auf 16px
+function groesse(){$('text').style.setProperty('font-size',$('groesse').value+'px','important')} groesse();
+const zeig=h=>{$('di').innerHTML=h;$('d').showModal()};
+$('hilfe').onclick=()=>zeig('<p><b>So gehts</b></p><p>1. Skript einfügen.<br>2. Aufnehmen. Verspricht man sich, den Satz einfach neu anfangen.<br>3. Stopp, anhören, Senden.<br>4. „In Dateien sichern“ → iCloud Drive → Daily Vlog → Voiceover.</p>');
+$('neu').onclick=()=>zeig('<p><b>Neu (22.12.2026)</b></p><p>Erste Version: Teleprompter mit Tonaufnahme.</p>');
+
+let rec,datei,lauf,sperre;
+function rollen(){
+  let alt=performance.now(), pos=$('text').scrollTop;
+  const f=t=>{pos+=$('tempo').value*(t-alt)/1000;alt=t;$('text').scrollTop=pos;lauf=requestAnimationFrame(f)};
+  lauf=requestAnimationFrame(f);
+}
+$('auf').onclick=async()=>{
+  if(rec?.state==='recording'){rec.stop();return}
+  let mik;
+  try{mik=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch{return zeig('<p>Kein Mikrofon. Bitte in den Einstellungen erlauben.</p>')}
+  const teile=[];
+  rec=new MediaRecorder(mik);
+  rec.ondataavailable=e=>teile.push(e.data);
+  rec.onstop=()=>{
+    mik.getTracks().forEach(t=>t.stop()); cancelAnimationFrame(lauf); sperre?.release();
+    const typ=rec.mimeType.split(';')[0], d=new Date(), z=n=>String(n).padStart(2,'0');
+    const name=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
+    datei={ton:new File(teile,name+(typ.includes('mp4')?'.m4a':'.webm'),{type:typ}),
+           text:new File([$('text').value],name+'.txt',{type:'text/plain'})};
+    $('hoeren').src=URL.createObjectURL(datei.ton); $('hoeren').hidden=$('teilen').hidden=false;
+    $('auf').textContent='● Neu aufnehmen'; $('text').readOnly=false;
+  };
+  $('text').readOnly=true; $('text').blur(); $('text').scrollTop=0;
+  $('hoeren').hidden=$('teilen').hidden=true;
+  rec.start(); rollen(); $('auf').textContent='■ Stopp';
+  sperre=await navigator.wakeLock?.request('screen').catch(()=>null);
+};
+$('teilen').onclick=async()=>{
+  const files=[datei.ton,datei.text];
+  if(navigator.canShare?.({files})){await navigator.share({files}).catch(()=>{});return}
+  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
