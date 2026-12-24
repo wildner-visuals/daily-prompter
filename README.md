@@ -6,4 +6,5 @@ Teleprompter fürs Handy: Texte zum Einsprechen als Liste, Mikrofontest mit Well
 - **Status:** nicht eingesprochen → eingesprochen → erledigt. Senden setzt „eingesprochen“, das fertige Video „erledigt“, von Hand geht jeder Wechsel.
 - **Mac-Seite:** `Videos/news-channel/scripts/prompter_sync.py`, beschrieben im README dort.
 - Dateien: `daten.js` (Anmeldung, Datenbank), `app.js` (Liste, Teleprompter, Aufnahme), `config.js` (Adresse, öffentlicher Schlüssel).
-- Aufnahmen: höchstens 10 MB, der Mac leert den Ton in der Datenbank nach dem Abholen. Nie ins Repo.
+- **Lange Folgen:** je Kapitel ein eigener Text mit Kennung `wwew_001_t3` und Titel „Folge · Teil 3 von 8: Kapitel“. Die App bündelt sie zu einem Eintrag, keine Änderung an der Datenbank nötig.
+- Aufnahmen: 96 kbit/s, höchstens 10 MB (10 Minuten sind rund 7 MB), der Mac leert den Ton in der Datenbank nach dem Abholen. Nie ins Repo.

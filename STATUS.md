@@ -1,3 +1,9 @@
+## 24.12.2026: Lange Folgen in Teilen
+- „Wie war es wirklich?“ (rund 10 Minuten) steht als ein Eintrag mit 8 Teilen in der Liste. Jeder Teil wird einzeln aufgenommen und gesendet, danach öffnet sich der nächste. Warum: Ein Versprecher oder Abbruch soll nicht zehn Minuten kosten.
+- Aufnahme mit 96 statt 128 kbit/s. Warum: Auch 10 Minuten am Stück (eigenes Skript) bleiben unter 10 MB, für eine Stimme reicht es.
+- Tempo steht am Anfang auf 44 statt 35. Warum: 35 war langsamer als normales Sprechen. Ein selbst eingestelltes Tempo bleibt.
+- Geprüft am Mac (Chrome ohne Fenster, künstliches Mikrofon): 31 Punkte. Nicht geprüft: iPhone, echtes Funkmikrofon.
+
 ## 24.12.2026: Liste, Mikrofontest, Senden an den Mac
 - Start mit einer Liste der Texte statt im Teleprompter, Status zum Abhaken. Warum: Julius will sehen, was noch einzusprechen ist.
 - 🎙 testet das Mikrofon mit Name und Wellenform, ohne Aufnahme. Warum: vor dem Sprechen sicher sein, dass das richtige Mikrofon hört.
