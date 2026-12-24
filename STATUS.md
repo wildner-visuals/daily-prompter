@@ -1,3 +1,7 @@
+## 24.12.2026: Offline-Speicher (prompter-v12)
+- Ohne Netz antwortet nur noch der aktuelle Speicher, Fehlerseiten werden nicht mehr abgelegt, beim Installieren kommen die Dateien frisch aus dem Netz. Warum: Der älteste Speicher antwortete zuerst.
+- Geprüft: nachgebauter Service Worker. Nicht geprüft: iPhone.
+
 ## 24.12.2026: Lange Folgen in Teilen
 - „Wie war es wirklich?“ (rund 10 Minuten) steht als ein Eintrag mit 8 Teilen in der Liste. Jeder Teil wird einzeln aufgenommen und gesendet, danach öffnet sich der nächste. Warum: Ein Versprecher oder Abbruch soll nicht zehn Minuten kosten.
 - Aufnahme mit 96 statt 128 kbit/s. Warum: Auch 10 Minuten am Stück (eigenes Skript) bleiben unter 10 MB, für eine Stimme reicht es.
