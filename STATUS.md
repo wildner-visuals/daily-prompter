@@ -1,3 +1,11 @@
+## 24.12.2026: Liste, Mikrofontest, Senden an den Mac
+- Start mit einer Liste der Texte statt im Teleprompter, Status zum Abhaken. Warum: Julius will sehen, was noch einzusprechen ist.
+- 🎙 testet das Mikrofon mit Name und Wellenform, ohne Aufnahme. Warum: vor dem Sprechen sicher sein, dass das richtige Mikrofon hört.
+- Der Text läuft im eingestellten Tempo und wartet bei Sprechpausen (abschaltbar; hört die App 5 Sekunden nichts, läuft er trotzdem). Warum: echte Worterkennung im Browser ist am iPhone nicht verlässlich.
+- „Aufnahme senden“ legt den Ton in Supabase ab, der Mac baut daraus das Video. Klappt es nicht, bleibt die Aufnahme da und lässt sich teilen.
+- Offline-Speicher merkt sich nur noch eigene Dateien und räumt alte Stände weg. Warum: sonst lägen Datenbank-Antworten darin und offline käme eine alte Fassung.
+- Geprüft am Mac (Chrome ohne Fenster, erfundene Daten, künstliches Mikrofon): 22 Punkte. Nicht geprüft: iPhone, echtes Funkmikrofon, echte Datenbank (SQL noch nicht ausgeführt).
+
 ## 24.12.2026: Externes Mikrofon
 - Angeschlossenes Mikrofon (Holyland Funk, USB) wird vor dem eingebauten gewählt, Name steht unten. Warum: bessere Tonqualität.
 - Echo- und Rauschfilter aus. Warum: sie schalten am iPhone gern auf das eingebaute Mikrofon zurück.
