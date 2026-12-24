@@ -1,3 +1,7 @@
+## 24.12.2026: Fehlerbehebung (prompter-v13)
+- „Neu“ stoppt die Wiedergabe, Abbrechen im Countdown behält die alte Aufnahme. Nach dem Senden stimmt der Stand auch nach einem Neuladen der Liste, ein abgelehnter Teil kommt wieder dran. Warum: Aufnahme ging verloren, Teile wurden übersprungen.
+- Geprüft am Mac mit erfundenen Daten, nicht am iPhone.
+
 ## 24.12.2026: Offline-Speicher (prompter-v12)
 - Ohne Netz antwortet nur noch der aktuelle Speicher, Fehlerseiten werden nicht mehr abgelegt, beim Installieren kommen die Dateien frisch aus dem Netz. Warum: Der älteste Speicher antwortete zuerst.
 - Geprüft: nachgebauter Service Worker. Nicht geprüft: iPhone.
