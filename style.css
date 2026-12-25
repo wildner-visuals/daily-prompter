@@ -103,7 +103,7 @@ textarea{background:color-mix(in srgb,var(--karte) 72%,transparent)}
 .gold,#senden{background:var(--gold);border-color:var(--gold);color:#1b1400;font-weight:700}
 #frei{flex:1;border-radius:999px;min-height:52px}
 body[data-z=liste] #info{display:none}
-#zurliste{padding:0 14px;border-radius:999px;margin-right:auto}
+#zurliste{padding:0 14px;border-radius:999px;margin-right:auto;white-space:nowrap}
 body:not([data-z=liste]) h1{display:none}
 #mik[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--karte))}
 /* Lange Folge: Kopf zum Aufklappen, darunter die Teile */
